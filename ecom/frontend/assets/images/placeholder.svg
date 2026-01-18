@@ -1,0 +1,12 @@
+<svg width="300" height="200" viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="300" height="200" fill="#F5F5F5"/>
+<path d="M150 100L120 70L180 70L150 100Z" fill="#D9D9D9"/>
+<svg x="130" y="90" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 20C22.2091 20 24 18.2091 24 16C24 13.7909 22.2091 12 20 12C17.7909 12 16 13.7909 16 16C16 18.2091 17.7909 20 20 20Z" fill="#D9D9D9"/>
+<path d="M20 28C22.2091 28 24 26.2091 24 24C24 21.7909 22.2091 20 20 20C17.7909 20 16 21.7909 16 24C16 26.2091 17.7909 28 20 28Z" fill="#D9D9D9"/>
+</svg>
+<text x="150" y="130" text-anchor="middle" fill="#999" font-family="Arial" font-size="12">Image non disponible</text>
+</svg>
+
+
+

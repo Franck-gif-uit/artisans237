@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Admin - Artisans237</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        pre { background: #f5f5f5; padding: 10px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>Test de l'API Admin - Artisans237</h1>
+    
+    <div class="test-section">
+        <h2>1. Test de connexion à l'API</h2>
+        <button onclick="testAPI()">Tester l'API AdminController</button>
+        <div id="api-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Test de connexion admin</h2>
+        <button onclick="loginAsAdmin()">Se connecter en tant qu'admin</button>
+        <div id="login-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. Test des statistiques après connexion</h2>
+        <button onclick="testStatsAfterLogin()">Tester les statistiques</button>
+        <div id="stats-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>4. Test des produits</h2>
+        <button onclick="testProducts()">Tester l'affichage des produits</button>
+        <div id="products-result"></div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost/proj/backend';
+        
+        async function testAPI() {
+            const resultDiv = document.getElementById('api-result');
+            resultDiv.innerHTML = '<p class="info">Test en cours...</p>';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/controllers/AdminController.php?action=getStats`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `
+                        <p class="success">✅ API accessible</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <p class="error">❌ Erreur API: ${data.message}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <p class="error">❌ Erreur de connexion: ${error.message}</p>
+                `;
+            }
+        }
+        
+        async function loginAsAdmin() {
+            const resultDiv = document.getElementById('login-result');
+            resultDiv.innerHTML = '<p class="info">Connexion en cours...</p>';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/controllers/AuthController.php?action=login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: 'admin@artisans237.com',
+                        password: 'password'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `
+                        <p class="success">✅ Connexion réussie</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <p class="error">❌ Erreur de connexion: ${data.message}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <p class="error">❌ Erreur: ${error.message}</p>
+                `;
+            }
+        }
+        
+        async function testStatsAfterLogin() {
+            const resultDiv = document.getElementById('stats-result');
+            resultDiv.innerHTML = '<p class="info">Test des statistiques...</p>';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/controllers/AdminController.php?action=getStats`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `
+                        <p class="success">✅ Statistiques récupérées</p>
+                        <div>
+                            <p><strong>Utilisateurs:</strong> ${data.stats.total_users}</p>
+                            <p><strong>Artisans:</strong> ${data.stats.total_vendors}</p>
+                            <p><strong>Clients:</strong> ${data.stats.total_clients}</p>
+                            <p><strong>Produits:</strong> ${data.stats.total_products}</p>
+                            <p><strong>Produits actifs:</strong> ${data.stats.active_products}</p>
+                            <p><strong>Commandes:</strong> ${data.stats.total_orders}</p>
+                            <p><strong>Revenus:</strong> ${data.stats.total_revenue} XAF</p>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <p class="error">❌ Erreur: ${data.message}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <p class="error">❌ Erreur: ${error.message}</p>
+                `;
+            }
+        }
+        
+        async function testProducts() {
+            const resultDiv = document.getElementById('products-result');
+            resultDiv.innerHTML = '<p class="info">Test des produits...</p>';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/controllers/ProductController.php?action=getAll`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `
+                        <p class="success">✅ Produits récupérés (${data.products.length})</p>
+                        <div>
+                            ${data.products.slice(0, 3).map(product => `
+                                <div style="border: 1px solid #ddd; margin: 10px 0; padding: 10px;">
+                                    <h4>${product.nom}</h4>
+                                    <p><strong>Image:</strong> ${product.image || 'Aucune'}</p>
+                                    <p><strong>Prix:</strong> ${product.prix} XAF</p>
+                                    <p><strong>Catégorie:</strong> ${product.categorie}</p>
+                                    <p><strong>Artisan:</strong> ${product.artisan_nom}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <p class="error">❌ Erreur: ${data.message}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <p class="error">❌ Erreur: ${error.message}</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artisans237 - Savoir-faire Camerounais</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>🇨🇲 Artisans237</h2>
+                </div>
+                <div class="nav-menu">
+                    <a href="#home" class="nav-link">Accueil</a>
+                    <a href="#products" class="nav-link">Produits</a>
+                    <a href="#artisans" class="nav-link">Artisans</a>
+                    <a href="#about" class="nav-link">À propos</a>
+                </div>
+                <div class="nav-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Rechercher un produit..." id="searchInput">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="cart.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        Panier <span id="cart-count" class="cart-badge">0</span>
+                    </a>
+                    <div id="user-actions">
+                        <a href="login.html" class="btn btn-outline">Connexion</a>
+                        <a href="register.html" class="btn btn-primary">S'inscrire</a>
+                    </div>
+                    <div id="user-menu" style="display: none;">
+                        <span id="user-name">Utilisateur</span>
+                        <button id="logout-btn" class="btn btn-outline btn-sm">Déconnexion</button>
+                    </div>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Découvrez le Savoir-faire Camerounais</h1>
+            <p>Des artisans talentueux vous proposent leurs créations uniques : menuiserie, couture, sculpture, verrerie et bien plus encore.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-primary btn-large">Explorer les produits</a>
+                <a href="vendor_register.html" class="btn btn-secondary btn-large">Devenir artisan</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="assets/images/received_1175608381336665.jpeg" alt="Artisan camerounais au travail">
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2>Nos Catégories</h2>
+            <div class="categories-grid">
+                <div class="category-card" data-category="menuiserie">
+                    <i class="fas fa-hammer"></i>
+                    <h3>Menuiserie</h3>
+                    <p>Meubles et objets en bois</p>
+                </div>
+                <div class="category-card" data-category="couture">
+                    <i class="fas fa-cut"></i>
+                    <h3>Couture</h3>
+                    <p>Vêtements et accessoires</p>
+                </div>
+                <div class="category-card" data-category="sculpture">
+                    <i class="fas fa-mountain"></i>
+                    <h3>Sculpture</h3>
+                    <p>Œuvres d'art sculptées</p>
+                </div>
+                <div class="category-card" data-category="verrerie">
+                    <i class="fas fa-wine-glass"></i>
+                    <h3>Verrerie</h3>
+                    <p>Objets en verre soufflé</p>
+                </div>
+                <div class="category-card" data-category="chaudronnerie">
+                    <i class="fas fa-fire"></i>
+                    <h3>Chaudronnerie</h3>
+                    <p>Travail du métal</p>
+                </div>
+                <div class="category-card" data-category="poterie">
+                    <i class="fas fa-bowl-food"></i>
+                    <h3>Poterie</h3>
+                    <p>Objets en terre cuite</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nos Produits</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Tous</button>
+                    <button class="filter-btn" data-filter="menuiserie">Menuiserie</button>
+                    <button class="filter-btn" data-filter="couture">Couture</button>
+                    <button class="filter-btn" data-filter="sculpture">Sculpture</button>
+                    <button class="filter-btn" data-filter="verrerie">Verrerie</button>
+                    <button class="filter-btn" data-filter="chaudronnerie">Chaudronnerie</button>
+                </div>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Les produits seront chargés dynamiquement -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>À propos d'Artisans237</h2>
+                    <p>Artisans237 est une plateforme dédiée à la promotion du savoir-faire artisanal camerounais. Nous connectons les artisans talentueux avec des clients passionnés par l'authenticité et la qualité.</p>
+                    <p>Notre mission est de valoriser le patrimoine culturel camerounais tout en offrant aux artisans une vitrine pour exposer et vendre leurs créations uniques.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <h3>500+</h3>
+                            <p>Artisans</p>
+                        </div>
+                        <div class="stat">
+                            <h3>2000+</h3>
+                            <p>Produits</p>
+                        </div>
+                        <div class="stat">
+                            <h3>10000+</h3>
+                            <p>Clients satisfaits</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="assets/images/received_1228181616005887.jpeg" alt="Artisan camerounais">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🇨🇲 Artisans237</h3>
+                    <p>Promouvoir le savoir-faire artisanal camerounais</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="https://github.com/Franck-gif-uit/site-ecommerce"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#products">Produits</a></li>
+                        <li><a href="#artisans">Artisans</a></li>
+                        <li><a href="condition_utilisation.html">À propos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="condition_utilisation.html">Aide</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Confidentialité</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone"></i> +237 678360211</p>
+                    <p><i class="fas fa-envelope"></i> lekemofranck@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Douala, Cameroun</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Artisans237. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+ 
+
+    
+</body>
+</html>

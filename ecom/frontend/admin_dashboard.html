@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Artisans237</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #F5F7FA;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #2C3E50 0%, #1A1A1A 100%);
+            color: white;
+            padding: 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-header {
+            padding: 2rem;
+            background: rgba(0,0,0,0.2);
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header h2 {
+            color: #FF6600;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .sidebar-header p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        .admin-badge {
+            display: inline-block;
+            background: #FF6600;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 1rem 0;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 1rem 2rem;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-menu a:hover {
+            background: rgba(255,255,255,0.05);
+            border-left-color: #FF6600;
+        }
+
+        .sidebar-menu a.active {
+            background: rgba(255,102,0,0.15);
+            border-left-color: #FF6600;
+            color: white;
+        }
+
+        .sidebar-menu i {
+            margin-right: 1rem;
+            width: 25px;
+            font-size: 1.1rem;
+        }
+
+        .badge {
+            background: #FF6600;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            margin-left: auto;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar h1 {
+            color: #2C3E50;
+            font-size: 1.8rem;
+        }
+
+        .top-bar .admin-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--card-color);
+        }
+
+        .stat-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+        }
+
+        .stat-card-icon i {
+            font-size: 1.5rem;
+            color: var(--card-color);
+        }
+
+        .stat-card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2C3E50;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card-label {
+            color: #7F8C8D;
+            font-size: 0.9rem;
+        }
+
+        .stat-card-footer {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #ECF0F1;
+            font-size: 0.85rem;
+            color: #95A5A6;
+        }
+
+        .dashboard-section {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #ECF0F1;
+        }
+
+        .section-header h2 {
+            color: #2C3E50;
+            font-size: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #FF6600;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #E55A00;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255,102,0,0.3);
+        }
+
+        .btn-secondary {
+            background: #3498DB;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #E74C3C;
+            color: white;
+        }
+
+        .btn-success {
+            background: #2ECC71;
+            color: white;
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ECF0F1;
+        }
+
+        .data-table th {
+            background: #F8F9FA;
+            font-weight: 600;
+            color: #2C3E50;
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #D4EDDA;
+            color: #155724;
+        }
+
+        .badge-warning {
+            background: #FFF3CD;
+            color: #856404;
+        }
+
+        .badge-danger {
+            background: #F8D7DA;
+            color: #721C24;
+        }
+
+        .badge-info {
+            background: #D1ECF1;
+            color: #0C5460;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>🇨🇲 Artisans237</h2>
+                <p>Administration</p>
+                <span class="admin-badge"><i class="fas fa-shield-alt"></i> Administrateur</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" data-section="dashboard" class="active">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Tableau de bord</span>
+                </a></li>
+                <li><a href="#" data-section="users">
+                    <i class="fas fa-users"></i>
+                    <span>Utilisateurs</span>
+                    <span class="badge" id="users-count">0</span>
+                </a></li>
+                <li><a href="#" data-section="vendors">
+                    <i class="fas fa-hammer"></i>
+                    <span>Artisans</span>
+                    <span class="badge" id="vendors-count">0</span>
+                </a></li>
+                <li><a href="#" data-section="products">
+                    <i class="fas fa-box"></i>
+                    <span>Produits</span>
+                    <span class="badge" id="products-count">0</span>
+                </a></li>
+                <li><a href="#" data-section="orders">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Commandes</span>
+                    <span class="badge" id="orders-count">0</span>
+                </a></li>
+                <li><a href="#" data-section="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Rapports</span>
+                </a></li>
+                <li><a href="#" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Paramètres</span>
+                </a></li>
+                <li><a href="login.html" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Déconnexion</span>
+                </a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="dashboard-section">
+                <div class="top-bar">
+                    <div>
+                        <h1>Tableau de bord Admin</h1>
+                        <p class="date" id="current-date"></p>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn btn-secondary" onclick="refreshData()">
+                            <i class="fas fa-sync-alt"></i> Actualiser
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card" style="--card-color: #3498DB; --card-bg: rgba(52,152,219,0.1);">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-value" id="total-users">0</div>
+                        <div class="stat-card-label">Total utilisateurs</div>
+                        <div class="stat-card-footer">
+                            <i class="fas fa-user-plus"></i> +0 nouveaux
+                        </div>
+                    </div>
+
+                    <div class="stat-card" style="--card-color: #E67E22; --card-bg: rgba(230,126,34,0.1);">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-hammer"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-value" id="total-vendors">0</div>
+                        <div class="stat-card-label">Artisans</div>
+                        <div class="stat-card-footer">
+                            <i class="fas fa-clock"></i> <span id="pending-vendors">0</span> en attente
+                        </div>
+                    </div>
+
+                    <div class="stat-card" style="--card-color: #2ECC71; --card-bg: rgba(46,204,113,0.1);">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-value" id="total-products">0</div>
+                        <div class="stat-card-label">Produits actifs</div>
+                        <div class="stat-card-footer">
+                            <i class="fas fa-check-circle"></i> Tous approuvés
+                        </div>
+                    </div>
+
+                    <div class="stat-card" style="--card-color: #9B59B6; --card-bg: rgba(155,89,182,0.1);">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-value" id="total-orders">0</div>
+                        <div class="stat-card-label">Commandes</div>
+                        <div class="stat-card-footer">
+                            <i class="fas fa-exclamation-circle"></i> <span id="pending-orders">0</span> en attente
+                        </div>
+                    </div>
+
+                    <div class="stat-card" style="--card-color: #1ABC9C; --card-bg: rgba(26,188,156,0.1);">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-value" id="total-revenue">0 XAF</div>
+                        <div class="stat-card-label">Revenus totaux</div>
+                        <div class="stat-card-footer">
+                            <i class="fas fa-chart-line"></i> <span id="growth-rate">0%</span> croissance
+                        </div>
+                    </div>
+
+                    <div class="stat-card" style="--card-color: #E74C3C; --card-bg: rgba(231,76,60,0.1);">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-value" id="notifications">0</div>
+                        <div class="stat-card-label">Notifications</div>
+                        <div class="stat-card-footer">
+                            <i class="fas fa-bell"></i> Actions requises
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Users Section -->
+            <section id="users-section" class="dashboard-section hidden">
+                <div class="section-header">
+                    <h2>Gestion des utilisateurs</h2>
+                    <div>
+                        <input type="text" placeholder="Rechercher..." style="padding: 0.5rem; border: 2px solid #ECF0F1; border-radius: 8px; margin-right: 1rem;">
+                        <select style="padding: 0.5rem; border: 2px solid #ECF0F1; border-radius: 8px;">
+                            <option>Tous les rôles</option>
+                            <option>Clients</option>
+                            <option>Artisans</option>
+                        </select>
+                    </div>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Rôle</th>
+                            <th>Statut</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body"></tbody>
+                </table>
+            </section>
+
+            <!-- Vendors Section -->
+            <section id="vendors-section" class="dashboard-section hidden">
+                <div class="section-header">
+                    <h2>Gestion des artisans</h2>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Catégorie</th>
+                            <th>Produits</th>
+                            <th>Ventes</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vendors-table-body"></tbody>
+                </table>
+            </section>
+
+            <!-- Products Section -->
+            <section id="products-section" class="dashboard-section hidden">
+                <div class="section-header">
+                    <h2>Gestion des produits</h2>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Nom</th>
+                            <th>Artisan</th>
+                            <th>Prix</th>
+                            <th>Catégorie</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-table-body"></tbody>
+                </table>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders-section" class="dashboard-section hidden">
+                <div class="section-header">
+                    <h2>Gestion des commandes</h2>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Client</th>
+                            <th>Produit</th>
+                            <th>Quantité</th>
+                            <th>Total</th>
+                            <th>Statut</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-table-body"></tbody>
+                </table>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports-section" class="dashboard-section hidden">
+                <div class="section-header">
+                    <h2>Rapports et Analytics</h2>
+                </div>
+                <div id="reports-content">Rapports en développement...</div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="dashboard-section hidden">
+                <div class="section-header">
+                    <h2>Paramètres</h2>
+                </div>
+                <div id="settings-content">Paramètres en développement...</div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

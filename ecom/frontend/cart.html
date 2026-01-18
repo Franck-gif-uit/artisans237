@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panier - Artisans237</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .cart-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .cart-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .cart-header h1 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .cart-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        
+        .cart-items {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 1rem;
+        }
+        
+        .item-details {
+            flex: 1;
+        }
+        
+        .item-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+        }
+        
+        .item-price {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+        
+        .item-price .original {
+            text-decoration: line-through;
+            margin-right: 0.5rem;
+        }
+        
+        .item-price .discounted {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .item-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .quantity-btn {
+            background: none;
+            border: none;
+            padding: 0.5rem;
+            cursor: pointer;
+            color: var(--text-gray);
+        }
+        
+        .quantity-btn:hover {
+            color: var(--primary-color);
+        }
+        
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            border: none;
+            padding: 0.5rem;
+        }
+        
+        .remove-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .remove-btn:hover {
+            background: #ff3742;
+        }
+        
+        .cart-summary {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+        
+        .summary-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .summary-total {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+        }
+        
+        .checkout-form {
+            margin-top: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-gray);
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        
+        .checkout-btn:hover {
+            background: var(--secondary-color);
+        }
+        
+        .checkout-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        
+        .empty-cart i {
+            font-size: 4rem;
+            color: #ddd;
+            margin-bottom: 1rem;
+        }
+        
+        .empty-cart h3 {
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+        }
+        
+        .empty-cart p {
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+        }
+        
+        .continue-shopping {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .continue-shopping:hover {
+            background: var(--secondary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .cart-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .item-image {
+                width: 80px;
+                height: 80px;
+                margin-bottom: 1rem;
+            }
+            
+            .item-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html">
+                    <i class="fas fa-hammer"></i>
+                    <span>Artisans237</span>
+                </a>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="product.html" class="nav-link">Produits</a>
+                <a href="cart.html" class="nav-link active">
+                    <i class="fas fa-shopping-cart"></i>
+                    Panier <span id="cart-count" class="cart-badge">0</span>
+                </a>
+                <div class="nav-user">
+                    <span id="user-name">Utilisateur</span>
+                    <button id="logout-btn" class="btn btn-outline btn-sm">Déconnexion</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cart-container">
+        <div class="cart-header">
+            <h1><i class="fas fa-shopping-cart"></i> Mon Panier</h1>
+            <p>Vérifiez vos articles avant de passer commande</p>
+        </div>
+
+        <div id="cart-content">
+            <!-- Le contenu du panier sera chargé ici -->
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const API_BASE_URL = 'http://localhost/proj/backend';
+        
+        // Variables
+        let cartData = null;
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            loadCart();
+            setupEventListeners();
+        });
+        
+        // Configuration des événements
+        function setupEventListeners() {
+            // Bouton de déconnexion
+            document.getElementById('logout-btn').addEventListener('click', logout);
+        }
+        
+        // Vérifier l'authentification
+        async function checkAuth() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/controllers/AuthController.php?action=checkAuth`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('user-name').textContent = data.user.nom;
+                } else {
+                    window.location.href = 'login.html';
+                }
+            } catch (error) {
+                console.error('Erreur de vérification:', error);
+                window.location.href = 'login.html';
+            }
+        }
+        
+        // Charger le panier
+        async function loadCart() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/controllers/CartController.php?action=get`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    cartData = data;
+                    displayCart(data);
+                    updateCartCount(data.total_quantity || 0);
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('Erreur de chargement du panier:', error);
+                showEmptyCart();
+            }
+        }
+        
+        // Afficher le panier
+        function displayCart(data) {
+            const cartContent = document.getElementById('cart-content');
+            
+            if (!data.cart || data.cart.length === 0) {
+                showEmptyCart();
+                return;
+            }
+            
+            cartContent.innerHTML = `
+                <div class="cart-content">
+                    <div class="cart-items">
+                        ${data.cart.map(item => `
+                            <div class="cart-item" data-product-id="${item.product_id}">
+                                <img src="${item.image || 'assets/images/placeholder.jpg'}" alt="${item.product_name}" class="item-image">
+                                <div class="item-details">
+                                    <div class="item-name">${item.product_name}</div>
+                                    <div class="item-price">
+                                        ${item.reduction > 0 ? `<span class="original">${formatPrice(item.price)}</span>` : ''}
+                                        <span class="discounted">${formatPrice(item.price_after_discount)}</span>
+                                    </div>
+                                </div>
+                                <div class="item-controls">
+                                    <div class="quantity-controls">
+                                        <button class="quantity-btn" onclick="updateQuantity(${item.product_id}, ${item.quantity - 1})">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <input type="number" class="quantity-input" value="${item.quantity}" min="1" onchange="updateQuantity(${item.product_id}, this.value)">
+                                        <button class="quantity-btn" onclick="updateQuantity(${item.product_id}, ${item.quantity + 1})">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                    <button class="remove-btn" onclick="removeFromCart(${item.product_id})">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="cart-summary">
+                        <div class="summary-title">Résumé de la commande</div>
+                        <div class="summary-row">
+                            <span>Articles (${data.item_count})</span>
+                            <span>${formatPrice(data.total)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Livraison</span>
+                            <span>Gratuite</span>
+                        </div>
+                        <div class="summary-row summary-total">
+                            <span>Total</span>
+                            <span>${formatPrice(data.total)}</span>
+                        </div>
+                        
+                        <form id="checkout-form" class="checkout-form">
+                            <div class="form-group">
+                                <label for="address">Adresse de livraison</label>
+                                <textarea id="address" name="address" required placeholder="Votre adresse complète"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Téléphone</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="Votre numéro de téléphone">
+                            </div>
+                            <button type="submit" class="checkout-btn">
+                                <i class="fas fa-credit-card"></i>
+                                Passer la commande
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            `;
+            
+            // Ajouter l'événement de soumission du formulaire
+            document.getElementById('checkout-form').addEventListener('submit', handleCheckout);
+        }
+        
+        // Afficher le panier vide
+        function showEmptyCart() {
+            const cartContent = document.getElementById('cart-content');
+            cartContent.innerHTML = `
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Votre panier est vide</h3>
+                    <p>Découvrez nos produits artisanaux et ajoutez-les à votre panier</p>
+                    <a href="index.html" class="continue-shopping">
+                        <i class="fas fa-arrow-left"></i>
+                        Continuer mes achats
+                    </a>
+                </div>
+            `;
+        }
+        
+        // Mettre à jour la quantité
+        async function updateQuantity(productId, quantity) {
+            if (quantity < 1) {
+                removeFromCart(productId);
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/controllers/CartController.php?action=update`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        product_id: productId,
+                        quantity: parseInt(quantity)
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    loadCart(); // Recharger le panier
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('Erreur de mise à jour:', error);
+                showNotification('Erreur lors de la mise à jour', 'error');
+            }
+        }
+        
+        // Retirer du panier
+        async function removeFromCart(productId) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/controllers/CartController.php?action=remove&product_id=${productId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    loadCart(); // Recharger le panier
+                    showNotification('Produit retiré du panier', 'success');
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('Erreur de suppression:', error);
+                showNotification('Erreur lors de la suppression', 'error');
+            }
+        }
+        
+        // Gérer la commande
+        async function handleCheckout(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const checkoutData = {
+                address: formData.get('address'),
+                phone: formData.get('phone')
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/controllers/CartController.php?action=checkout`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(checkoutData)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification('Commande passée avec succès !', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 2000);
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('Erreur de commande:', error);
+                showNotification(error.message || 'Erreur lors de la commande', 'error');
+            }
+        }
+        
+        // Déconnexion
+        async function logout() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/controllers/AuthController.php?action=logout`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    window.location.href = 'login.html';
+                }
+            } catch (error) {
+                console.error('Erreur de déconnexion:', error);
+                window.location.href = 'login.html';
+            }
+        }
+        
+        // Mettre à jour le compteur du panier
+        function updateCartCount(count) {
+            document.getElementById('cart-count').textContent = count;
+        }
+        
+        // Formater le prix
+        function formatPrice(price) {
+            return new Intl.NumberFormat('fr-FR', {
+                style: 'currency',
+                currency: 'XAF'
+            }).format(price);
+        }
+        
+        // Afficher une notification
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
+
